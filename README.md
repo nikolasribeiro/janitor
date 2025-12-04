@@ -1,4 +1,4 @@
-# 🧹 Janitor Pro (Rust)
+# 🧹 Janitor (Rust)
 
 A high-performance, resource-efficient background daemon for automated file organization and system cleanup, built with **Rust**.
 
@@ -8,7 +8,7 @@ A high-performance, resource-efficient background daemon for automated file orga
 
 ## 📖 Overview
 
-**Janitor Pro** is designed to solve digital clutter without consuming system resources. Unlike heavy Electron-based tools or interpreted scripts (Python/JS), Janitor compiles to a native binary with zero runtime dependencies.
+**Janitor** is designed to solve digital clutter without consuming system resources. Unlike heavy Electron-based tools or interpreted scripts (Python/JS), Janitor compiles to a native binary with zero runtime dependencies.
 
 It runs silently in the background, monitoring critical directories (Downloads, Desktop, Pictures, Temp) to organize files into semantic categories and enforce retention policies for temporary files.
 
@@ -33,3 +33,24 @@ src/
 ├── models.rs    # Data structures (File, Folder) and low-level FS operations.
 └── ops.rs       # High-level logic (Organization rules, cleaning policies).
 ```
+
+## Installation & Usage
+
+**Prerequisites** [Rust Toolchain](https://rust-lang.org/tools/install/)
+
+### Build from Source
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/nikolasribeiro/janitor.git
+cd janitor
+```
+
+2. Build for production (Optimized release):
+
+```bash
+cargo build --release
+```
+
+3. The executable will be located at `target/release/janitor.exe.`
