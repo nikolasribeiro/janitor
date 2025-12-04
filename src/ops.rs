@@ -79,8 +79,9 @@ pub fn clean_old_files(path: &Path, max_age_secs: u64) -> io::Result<()> {
                 if metadata.is_file() {
                     if path.ends_with("Temp") {
                         File::delete_file(&file_path, &metadata, max_age_secs, FileType::Temp);
+                    } else {
+                        File::delete_file(&file_path, &metadata, max_age_secs, FileType::Other);
                     }
-                    File::delete_file(&file_path, &metadata, max_age_secs, FileType::Other);
                 }
 
                 if metadata.is_dir() {
