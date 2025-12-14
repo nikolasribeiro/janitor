@@ -1,11 +1,10 @@
-#![windows_subsystem = "windows"]
 mod models;
 mod ops;
 
 use std::collections::HashMap;
 use std::collections::HashSet;
-use std::env;
 use std::io;
+use std::env;
 use std::path::Path;
 use std::thread;
 use std::time::Duration;
@@ -16,20 +15,17 @@ use crate::ops::clean_old_files;
 use crate::ops::organize_folder;
 
 const ONE_WEEK_SECS: u64 = 60 * 60 * 24 * 7;
-const DAY_SEC: u64 = 60 * 60 * 24;
 
 fn main() -> io::Result<()> {
-    let user_profile = env::var("USERPROFILE").expect("User profile not found");
+    let user_profile = env::var("HOME").expect("User profile not found");
     let base_path = Path::new(&user_profile);
 
-    let downloads_path = base_path.join("Downloads");
-    let desktop_path = base_path.join("OneDrive").join("Escritorio");
+    let downloads_path = base_path.join("Descargas");
+    let desktop_path = base_path.join("Escritorio");
     let pictures_path = base_path
-        .join("OneDrive")
         .join("Imágenes")
         .join("Capturas de pantalla");
-    let temp_path =
-        Path::new(&env::var("TEMP").unwrap_or(String::from("C:\\Windows\\Temp"))).to_path_buf();
+    
 
     let mut rules: HashMap<&str, &str> = HashMap::new();
 
@@ -64,6 +60,7 @@ fn main() -> io::Result<()> {
     rules.insert("webp", "Multimedia/Imagenes");
     rules.insert("mp4", "Multimedia/Videos");
     rules.insert("mkv", "Multimedia/Videos");
+    rules.insert("mov", "Multimedia/Videos");
 
     // Installers & ISOS
     rules.insert("exe", "Instaladores");
@@ -98,7 +95,6 @@ fn main() -> io::Result<()> {
         let _ = organize_folder(&downloads_path, &rules, &ignore_list);
         let _ = organize_folder(&desktop_path, &rules, &ignore_list);
         let _ = clean_old_files(&pictures_path, ONE_WEEK_SECS);
-        let _ = clean_old_files(&temp_path, DAY_SEC);
-        thread::sleep(Duration::from_secs(10));
+        thread::sleep(Duration::from_secs(5));
     }
 }
